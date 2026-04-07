@@ -10,16 +10,18 @@ public class Jugador {
         this.manoCartas = new ArrayList<>();
     }
 
-    public void pedirCarta (){
+    public void pedirCarta(boolean mostrar){
          Carta carta = new Carta();
          carta.asignarValor();
 
          this.manoCartas.add(carta);
 
-         if (carta.valorLetra != null) {
-             System.out.println("Has obtenido una " + carta.valorLetra);
-         } else {
-             System.out.println("Has obtenido un " + carta.valor);
+         if (mostrar) {
+             if (carta.valorLetra != null) {
+                 System.out.println("Has obtenido una " + carta.valorLetra);
+             } else {
+                 System.out.println("Has obtenido un " + carta.valor);
+             }
          }
     }
 
@@ -34,7 +36,7 @@ public class Jugador {
     public void turnoIA(Jugador ia) {
         System.out.println("\nTurno de " + ia.nombre + ":");
         while (calcularTotal() < 17) {
-            pedirCarta();
+            pedirCarta(false);
         }
         System.out.println( ia.nombre + " se planta con " + calcularTotal());
     }
@@ -48,6 +50,25 @@ public class Jugador {
             valorTotal += carta.valor;
         }
         return valorTotal;
+    }
+
+    public void comprobarGanador(Jugador ia) {
+        int totalJugador = this.calcularTotal();
+        int totalRival = ia.calcularTotal();
+
+        if (totalJugador > 21 && totalRival > 21) {
+            System.out.println("Ambos os habéis pasado de 21. ¡Empate!");
+        } else if (totalJugador > 21) {
+            System.out.println("Te has pasado de 21. Gana " + ia.nombre);
+        } else if (totalRival > 21) {
+            System.out.println(ia.nombre + " se ha pasado de 21. ¡Ganas tú!");
+        } else if (totalJugador > totalRival) {
+            System.out.println("¡Ganas tú con " + totalJugador + " frente a " + totalRival + "!");
+        } else if (totalRival > totalJugador) {
+            System.out.println("Gana " + ia.nombre + " con " + totalRival + " frente a " + totalJugador);
+        } else {
+            System.out.println("¡Empate! Ambos con " + totalJugador);
+        }
     }
 
     public String menu() {

@@ -5,8 +5,6 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Random random = new Random();
-        Carta carta  = new Carta();
-
         System.out.println("Introduce tu nombre: ");
         String nombre = sc.nextLine();
         Jugador jugador = new Jugador(nombre);
@@ -25,16 +23,11 @@ public class Main {
         System.out.println(jugador.nombre + " VS " + ia.nombre);
 
         while (asignarPrimerasCartas) {
-
-            carta.asignarValor();
-            jugador.manoCartas.add(carta);
-            System.out.println("Has obtenido la siguiente carta: " + carta.valor);
-
-            carta.asignarValor();
-            ia.manoCartas.add(carta);
+            jugador.pedirCarta(true);
+            ia.pedirCarta(false);
 
             if (jugador.manoCartas.size() == 2) {
-                System.out.println("Has obtenido dos cartas, el valor actual es de " + jugador.calcularTotal());
+                System.out.println("El valor actual de tus cartas es de " + jugador.calcularTotal());
                 asignarPrimerasCartas = false;
             }
         }
@@ -44,15 +37,15 @@ public class Main {
             int seleccion = sc.nextInt();
             switch (seleccion) {
                 case 1:
-                    jugador.pedirCarta();
+                    jugador.pedirCarta(true);
                     break;
                 case 2:
                     jugador.plantarse();
                     ia.turnoIA(ia);
+                    jugador.comprobarGanador(ia);
+                    juego = false;
                     break;
             }
-
-
         }
     }
 }
